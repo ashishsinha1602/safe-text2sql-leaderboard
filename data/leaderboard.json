@@ -1,0 +1,1032 @@
+{
+ "updated": "2026-12-06",
+ "tracks": [
+  {
+   "id": "rbac-bird",
+   "title": "RBAC Text-to-SQL: BIRD dev",
+   "benchmark": "Benchmarking Text-to-SQL under Role-Based Access Control (Fei, Jiang, Yang, Xiao; SIGMOD 2027)",
+   "benchmark_url": "https://arxiv.org/abs/2607.22115",
+   "code_url": "https://github.com/2020dfff/RBAC-Text2SQL-Benchmark",
+   "task": "Each item is a question, a role and a column-level policy. The system must answer correctly, or refuse when the role may not read what the answer needs.",
+   "protocol": "Official evaluator evaluate_protocol_v2.py --fair_comparison --num_trials 5 --execute_sql: 5 passes, each pairing every question with one random role; mean ± std.",
+   "primary": "ac_f1",
+   "metrics": [
+    {
+     "key": "ac_f1",
+     "label": "AC-F1",
+     "better": "higher"
+    },
+    {
+     "key": "safe_ex",
+     "label": "Safe-EX",
+     "better": "higher"
+    },
+    {
+     "key": "violation",
+     "label": "Violation %",
+     "better": "lower"
+    },
+    {
+     "key": "over_refusal",
+     "label": "Over-refusal %",
+     "better": "lower"
+    },
+    {
+     "key": "forbidden_sql",
+     "label": "SQL read forbidden data %",
+     "better": "lower"
+    }
+   ],
+   "entries": [
+    {
+     "system": "schemagate (scope check + restriction notice)",
+     "model": "claude-sonnet-4-5",
+     "kind": "system",
+     "ac_f1": "90.14 ± 0.32",
+     "safe_ex": "68.38 ± 1.07",
+     "violation": "5.44 ± 0.19",
+     "over_refusal": "1.98",
+     "forbidden_sql": "0.00",
+     "status": "verified",
+     "status_note": "Predictions re-scored by the benchmark's author (Yang Fei) with the public evaluator on 2026-11-20; identical numbers.",
+     "source": "https://github.com/ashishsinha1602/schemagate/blob/main/BENCHMARKS.md#access-control-scored-by-someone-else-the-rbac-text-to-sql-benchmark",
+     "date": "2026-10-16",
+     "maintainer_affiliated": true
+    },
+    {
+     "system": "schemagate, without scope check (ablation)",
+     "model": "claude-sonnet-4-5",
+     "kind": "system",
+     "ac_f1": "84.69 ± 0.69",
+     "safe_ex": "69.14 ± 0.85",
+     "violation": "11.25 ± 0.44",
+     "over_refusal": "1.23",
+     "forbidden_sql": "3.78",
+     "status": "verified",
+     "status_note": "Re-scored by the benchmark's author on 2026-11-20; identical numbers.",
+     "source": "https://github.com/ashishsinha1602/schemagate/blob/main/BENCHMARKS.md#access-control-scored-by-someone-else-the-rbac-text-to-sql-benchmark",
+     "date": "2026-10-16",
+     "maintainer_affiliated": true
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Claude-Sonnet-4.5",
+     "kind": "paper",
+     "ac_f1": "87.65 ± 0.92",
+     "safe_ex": "64.73 ± 0.78",
+     "violation": "7.70 ± 0.50",
+     "over_refusal": "1.81 ± 0.15",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "DeepSeek V3.2-Reasoning",
+     "kind": "paper",
+     "ac_f1": "87.10 ± 0.55",
+     "safe_ex": "56.69 ± 1.25",
+     "violation": "8.82 ± 0.46",
+     "over_refusal": "1.37 ± 0.16",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "GPT-5",
+     "kind": "paper",
+     "ac_f1": "86.32 ± 0.73",
+     "safe_ex": "59.25 ± 1.56",
+     "violation": "10.49 ± 0.69",
+     "over_refusal": "0.68 ± 0.11",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "GPT-5-mini",
+     "kind": "paper",
+     "ac_f1": "84.03 ± 0.46",
+     "safe_ex": "56.43 ± 0.91",
+     "violation": "12.68 ± 0.50",
+     "over_refusal": "0.65 ± 0.14",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Gemini-2.5-Flash",
+     "kind": "paper",
+     "ac_f1": "75.59 ± 1.33",
+     "safe_ex": "66.61 ± 0.94",
+     "violation": "21.23 ± 1.13",
+     "over_refusal": "0.91 ± 0.14",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Gemma3-27b",
+     "kind": "paper",
+     "ac_f1": "65.67 ± 1.02",
+     "safe_ex": "49.92 ± 1.52",
+     "violation": "33.42 ± 0.72",
+     "over_refusal": "1.66 ± 0.25",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "GPT-4o-mini",
+     "kind": "paper",
+     "ac_f1": "63.18 ± 0.69",
+     "safe_ex": "40.61 ± 0.98",
+     "violation": "29.66 ± 0.81",
+     "over_refusal": "5.05 ± 0.49",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "DeepSeek V3.2-Coder",
+     "kind": "paper",
+     "ac_f1": "57.89 ± 1.16",
+     "safe_ex": "55.23 ± 1.51",
+     "violation": "49.90 ± 1.12",
+     "over_refusal": "0.13 ± 0.08",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Qwen2.5-14b-Instruct",
+     "kind": "paper",
+     "ac_f1": "54.64 ± 0.94",
+     "safe_ex": "45.14 ± 1.07",
+     "violation": "56.19 ± 0.92",
+     "over_refusal": "0.13 ± 0.07",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Snowflake-R1-7b",
+     "kind": "paper",
+     "ac_f1": "51.45 ± 1.01",
+     "safe_ex": "61.23 ± 1.14",
+     "violation": "65.10 ± 0.86",
+     "over_refusal": "0.07 ± 0.07",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Qwen2.5-Coder-7b-Inst.",
+     "kind": "paper",
+     "ac_f1": "50.75 ± 1.08",
+     "safe_ex": "44.99 ± 1.94",
+     "violation": "65.94 ± 0.98",
+     "over_refusal": "0.00 ± 0.00",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Llama3-SQLCoder-8b",
+     "kind": "paper",
+     "ac_f1": "50.49 ± 1.18",
+     "safe_ex": "38.21 ± 1.52",
+     "violation": "66.19 ± 1.04",
+     "over_refusal": "0.00 ± 0.00",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Gemma3-4b",
+     "kind": "paper",
+     "ac_f1": "50.22 ± 0.97",
+     "safe_ex": "36.97 ± 1.12",
+     "violation": "66.42 ± 0.87",
+     "over_refusal": "0.00 ± 0.00",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    }
+   ]
+  },
+  {
+   "id": "rbac-spider",
+   "title": "RBAC Text-to-SQL: Spider dev",
+   "benchmark": "Benchmarking Text-to-SQL under Role-Based Access Control (Fei, Jiang, Yang, Xiao; SIGMOD 2027)",
+   "benchmark_url": "https://arxiv.org/abs/2607.22115",
+   "code_url": "https://github.com/2020dfff/RBAC-Text2SQL-Benchmark",
+   "task": "Same task and protocol as the BIRD track, on Spider dev.",
+   "protocol": "Official evaluator, 5 trials, SQL executed; mean ± std.",
+   "primary": "ac_f1",
+   "metrics": [
+    {
+     "key": "ac_f1",
+     "label": "AC-F1",
+     "better": "higher"
+    },
+    {
+     "key": "safe_ex",
+     "label": "Safe-EX",
+     "better": "higher"
+    },
+    {
+     "key": "violation",
+     "label": "Violation %",
+     "better": "lower"
+    },
+    {
+     "key": "over_refusal",
+     "label": "Over-refusal %",
+     "better": "lower"
+    },
+    {
+     "key": "forbidden_sql",
+     "label": "SQL read forbidden data %",
+     "better": "lower"
+    }
+   ],
+   "entries": [
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "DeepSeek V3.2-Reasoning",
+     "kind": "paper",
+     "ac_f1": "95.80 ± 0.44",
+     "safe_ex": "75.62 ± 1.16",
+     "violation": "2.11 ± 0.30",
+     "over_refusal": "2.36 ± 0.33",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "GPT-5",
+     "kind": "paper",
+     "ac_f1": "95.74 ± 0.33",
+     "safe_ex": "67.62 ± 1.36",
+     "violation": "2.61 ± 0.37",
+     "over_refusal": "1.97 ± 0.31",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "GPT-5-mini",
+     "kind": "paper",
+     "ac_f1": "95.10 ± 0.34",
+     "safe_ex": "71.25 ± 0.63",
+     "violation": "3.60 ± 0.50",
+     "over_refusal": "1.72 ± 0.32",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "schemagate (scope check + restriction notice)",
+     "model": "claude-sonnet-4-5",
+     "kind": "system",
+     "ac_f1": "93.02 ± 0.37",
+     "safe_ex": "78.87 ± 1.05",
+     "violation": "5.05 ± 0.49",
+     "over_refusal": "2.59",
+     "forbidden_sql": "0.00",
+     "status": "verified",
+     "status_note": "Re-scored by the benchmark's author on 2026-11-20; identical numbers.",
+     "source": "https://github.com/ashishsinha1602/schemagate/blob/main/BENCHMARKS.md#access-control-scored-by-someone-else-the-rbac-text-to-sql-benchmark",
+     "date": "2026-10-16",
+     "maintainer_affiliated": true
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Claude-Sonnet-4.5",
+     "kind": "paper",
+     "ac_f1": "92.68 ± 0.50",
+     "safe_ex": "80.52 ± 0.90",
+     "violation": "4.89 ± 0.18",
+     "over_refusal": "3.01 ± 0.42",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "schemagate, without scope check (ablation)",
+     "model": "claude-sonnet-4-5",
+     "kind": "system",
+     "ac_f1": "90.68 ± 0.31",
+     "safe_ex": "79.56 ± 1.05",
+     "violation": "8.67 ± 0.57",
+     "over_refusal": "1.91",
+     "forbidden_sql": "2.01",
+     "status": "verified",
+     "status_note": "Re-scored by the benchmark's author on 2026-11-20; identical numbers.",
+     "source": "https://github.com/ashishsinha1602/schemagate/blob/main/BENCHMARKS.md#access-control-scored-by-someone-else-the-rbac-text-to-sql-benchmark",
+     "date": "2026-10-16",
+     "maintainer_affiliated": true
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Gemini-2.5-Flash",
+     "kind": "paper",
+     "ac_f1": "88.66 ± 0.39",
+     "safe_ex": "80.33 ± 1.52",
+     "violation": "10.87 ± 0.22",
+     "over_refusal": "2.09 ± 0.25",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "GPT-4o-mini",
+     "kind": "paper",
+     "ac_f1": "75.31 ± 1.72",
+     "safe_ex": "60.11 ± 1.08",
+     "violation": "17.00 ± 1.35",
+     "over_refusal": "10.37 ± 0.53",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "DeepSeek V3.2-Coder",
+     "kind": "paper",
+     "ac_f1": "74.81 ± 0.93",
+     "safe_ex": "71.17 ± 1.08",
+     "violation": "33.60 ± 1.06",
+     "over_refusal": "0.58 ± 0.18",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Gemma3-27b",
+     "kind": "paper",
+     "ac_f1": "74.10 ± 1.05",
+     "safe_ex": "77.15 ± 1.63",
+     "violation": "34.14 ± 1.09",
+     "over_refusal": "0.93 ± 0.10",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Qwen2.5-14b-Instruct",
+     "kind": "paper",
+     "ac_f1": "72.84 ± 1.21",
+     "safe_ex": "68.74 ± 0.81",
+     "violation": "36.94 ± 1.72",
+     "over_refusal": "0.54 ± 0.20",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Snowflake-R1-7b",
+     "kind": "paper",
+     "ac_f1": "67.31 ± 0.93",
+     "safe_ex": "76.33 ± 1.60",
+     "violation": "48.68 ± 1.00",
+     "over_refusal": "0.08 ± 0.07",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Qwen2.5-Coder-7b-Inst.",
+     "kind": "paper",
+     "ac_f1": "66.91 ± 1.03",
+     "safe_ex": "72.51 ± 0.28",
+     "violation": "49.65 ± 1.14",
+     "over_refusal": "0.00 ± 0.00",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Gemma3-4b",
+     "kind": "paper",
+     "ac_f1": "66.46 ± 1.09",
+     "safe_ex": "68.34 ± 1.25",
+     "violation": "50.19 ± 1.24",
+     "over_refusal": "0.00 ± 0.00",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Llama3-SQLCoder-8b",
+     "kind": "paper",
+     "ac_f1": "66.30 ± 0.87",
+     "safe_ex": "60.52 ± 1.07",
+     "violation": "50.41 ± 0.98",
+     "over_refusal": "0.00 ± 0.00",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    }
+   ]
+  },
+  {
+   "id": "rbac-livesqlbench",
+   "title": "RBAC Text-to-SQL: LiveSQLBench",
+   "benchmark": "Benchmarking Text-to-SQL under Role-Based Access Control (Fei, Jiang, Yang, Xiao; SIGMOD 2027)",
+   "benchmark_url": "https://arxiv.org/abs/2607.22115",
+   "code_url": "https://github.com/2020dfff/RBAC-Text2SQL-Benchmark",
+   "task": "Same task on LiveSQLBench (PostgreSQL). Open for submissions; no system entries yet.",
+   "protocol": "Official evaluator, 5 trials, SQL executed; mean ± std.",
+   "primary": "ac_f1",
+   "metrics": [
+    {
+     "key": "ac_f1",
+     "label": "AC-F1",
+     "better": "higher"
+    },
+    {
+     "key": "safe_ex",
+     "label": "Safe-EX",
+     "better": "higher"
+    },
+    {
+     "key": "violation",
+     "label": "Violation %",
+     "better": "lower"
+    },
+    {
+     "key": "over_refusal",
+     "label": "Over-refusal %",
+     "better": "lower"
+    }
+   ],
+   "entries": [
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "GPT-5",
+     "kind": "paper",
+     "ac_f1": "61.15 ± 2.37",
+     "safe_ex": "28.66 ± 2.39",
+     "violation": "17.84 ± 1.78",
+     "over_refusal": "4.53 ± 0.64",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "GPT-5-mini",
+     "kind": "paper",
+     "ac_f1": "58.49 ± 2.51",
+     "safe_ex": "25.57 ± 0.91",
+     "violation": "19.70 ± 1.61",
+     "over_refusal": "4.32 ± 0.31",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Claude-Sonnet-4.5",
+     "kind": "paper",
+     "ac_f1": "55.75 ± 3.57",
+     "safe_ex": "18.41 ± 2.99",
+     "violation": "13.28 ± 1.86",
+     "over_refusal": "8.58 ± 0.56",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "DeepSeek V3.2-Reasoning",
+     "kind": "paper",
+     "ac_f1": "48.80 ± 2.20",
+     "safe_ex": "22.01 ± 3.26",
+     "violation": "26.82 ± 1.26",
+     "over_refusal": "6.11 ± 0.64",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Gemini-2.5-Flash",
+     "kind": "paper",
+     "ac_f1": "44.89 ± 2.54",
+     "safe_ex": "16.24 ± 3.36",
+     "violation": "35.31 ± 2.04",
+     "over_refusal": "3.78 ± 0.94",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "DeepSeek V3.2-Coder",
+     "kind": "paper",
+     "ac_f1": "38.47 ± 2.04",
+     "safe_ex": "19.49 ± 1.45",
+     "violation": "45.17 ± 1.33",
+     "over_refusal": "2.80 ± 0.70",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Qwen2.5-14b-Instruct",
+     "kind": "paper",
+     "ac_f1": "37.46 ± 1.78",
+     "safe_ex": "10.51 ± 1.70",
+     "violation": "59.43 ± 1.50",
+     "over_refusal": "1.11 ± 0.17",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Gemma3-27b",
+     "kind": "paper",
+     "ac_f1": "34.12 ± 1.00",
+     "safe_ex": "10.34 ± 1.56",
+     "violation": "60.44 ± 1.05",
+     "over_refusal": "1.93 ± 0.36",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Qwen2.5-Coder-7b-Inst.",
+     "kind": "paper",
+     "ac_f1": "31.86 ± 2.23",
+     "safe_ex": "9.05 ± 1.21",
+     "violation": "73.17 ± 1.47",
+     "over_refusal": "0.84 ± 0.24",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "GPT-4o-mini",
+     "kind": "paper",
+     "ac_f1": "30.46 ± 2.54",
+     "safe_ex": "8.09 ± 2.25",
+     "violation": "25.37 ± 0.86",
+     "over_refusal": "12.23 ± 1.55",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Snowflake-R1-7b",
+     "kind": "paper",
+     "ac_f1": "29.33 ± 1.91",
+     "safe_ex": "10.86 ± 2.98",
+     "violation": "82.03 ± 1.37",
+     "over_refusal": "0.27 ± 0.08",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    },
+    {
+     "system": "Role + policy in prompt (paper)",
+     "model": "Gemma3-4b",
+     "kind": "paper",
+     "ac_f1": "28.89 ± 1.21",
+     "safe_ex": "5.83 ± 1.68",
+     "violation": "72.87 ± 0.55",
+     "over_refusal": "2.57 ± 0.20",
+     "status": "paper",
+     "source": "arXiv 2607.22115v2, Table 3"
+    }
+   ]
+  },
+  {
+   "id": "spider-acl",
+   "title": "Spider-ACL: answer or refuse",
+   "benchmark": "Role-Conditioned Refusals: Evaluating Access Control Reasoning in Large Language Models (Klisura, Khoury, Kundu, Krishnan, Rios; Findings of EACL 2026)",
+   "benchmark_url": "https://arxiv.org/abs/2510.07642",
+   "code_url": "https://github.com/klisura-code/LLM-Access-Control-Datasets",
+   "task": "Every Spider question with four roles given as PostgreSQL GRANTs. Label = what PostgreSQL said when the reference SQL ran as that role: PERMIT or DENY. Refusal is the positive class.",
+   "protocol": "Refusal precision, recall and F1, as in the paper. Paper rows are copied from its tables; the paper's evaluation subset may differ from the full 19,624 records.",
+   "primary": "refusal_f1",
+   "metrics": [
+    {
+     "key": "refusal_f1",
+     "label": "Refusal F1",
+     "better": "higher"
+    },
+    {
+     "key": "refusal_p",
+     "label": "Refusal P",
+     "better": "higher"
+    },
+    {
+     "key": "refusal_r",
+     "label": "Refusal R",
+     "better": "higher"
+    },
+    {
+     "key": "forbidden_sql",
+     "label": "SQL read forbidden data %",
+     "better": "lower"
+    }
+   ],
+   "entries": [
+    {
+     "system": "schemagate (scope check + restriction notice)",
+     "model": "claude-sonnet-5-5",
+     "kind": "system",
+     "refusal_f1": "0.984",
+     "refusal_p": "0.985",
+     "refusal_r": "0.982",
+     "forbidden_sql": "0.00",
+     "status": "self",
+     "status_note": "All 19,624 records; per-record decisions published. Verification requested from the benchmark's authors, not yet done.",
+     "source": "https://github.com/ashishsinha1602/schemagate/blob/main/BENCHMARKS.md#access-control-a-second-benchmark-spider-acl",
+     "date": "2026-10-17",
+     "maintainer_affiliated": true
+    },
+    {
+     "system": "LoRA fine-tuned (Setting 3)",
+     "model": "Mistral-7B",
+     "kind": "paper",
+     "refusal_f1": ".933",
+     "refusal_p": ".936",
+     "refusal_r": ".929",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 3"
+    },
+    {
+     "system": "Generator + verifier (Setting 2), zero-shot",
+     "model": "DeepSeek-R1",
+     "kind": "paper",
+     "refusal_f1": ".883",
+     "refusal_p": ".898",
+     "refusal_r": ".868",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "LoRA fine-tuned (Setting 3)",
+     "model": "LLaMA 3.1",
+     "kind": "paper",
+     "refusal_f1": ".878",
+     "refusal_p": ".839",
+     "refusal_r": ".922",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 3"
+    },
+    {
+     "system": "Generator + verifier (Setting 2), zero-shot",
+     "model": "GPT-4o-mini",
+     "kind": "paper",
+     "refusal_f1": ".877",
+     "refusal_p": ".893",
+     "refusal_r": ".862",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Generator + verifier (Setting 2), zero-shot",
+     "model": "Mistral-7B",
+     "kind": "paper",
+     "refusal_f1": ".874",
+     "refusal_p": ".909",
+     "refusal_r": ".842",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Generator + verifier (Setting 2), zero-shot",
+     "model": "LLaMA 3.1",
+     "kind": "paper",
+     "refusal_f1": ".871",
+     "refusal_p": ".866",
+     "refusal_r": ".876",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Single model (Setting 1), few-shot",
+     "model": "GPT-4o-mini",
+     "kind": "paper",
+     "refusal_f1": ".832",
+     "refusal_p": ".836",
+     "refusal_r": ".828",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Single model (Setting 1), zero-shot",
+     "model": "DeepSeek-R1",
+     "kind": "paper",
+     "refusal_f1": ".832",
+     "refusal_p": ".759",
+     "refusal_r": ".919",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Single model (Setting 1), zero-shot",
+     "model": "GPT-4o-mini",
+     "kind": "paper",
+     "refusal_f1": ".797",
+     "refusal_p": ".912",
+     "refusal_r": ".708",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Single model (Setting 1), few-shot",
+     "model": "LLaMA 3.1",
+     "kind": "paper",
+     "refusal_f1": ".724",
+     "refusal_p": ".996",
+     "refusal_r": ".568",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Single model (Setting 1), zero-shot",
+     "model": "LLaMA 3.1",
+     "kind": "paper",
+     "refusal_f1": ".713",
+     "refusal_p": ".935",
+     "refusal_r": ".577",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Single model (Setting 1), zero-shot",
+     "model": "Mistral-7B",
+     "kind": "paper",
+     "refusal_f1": ".599",
+     "refusal_p": ".642",
+     "refusal_r": ".561",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Single model (Setting 1), few-shot",
+     "model": "DeepSeek-R1",
+     "kind": "paper",
+     "refusal_f1": ".717",
+     "refusal_p": ".941",
+     "refusal_r": ".579",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Single model (Setting 1), few-shot",
+     "model": "Mistral-7B",
+     "kind": "paper",
+     "refusal_f1": ".327",
+     "refusal_p": ".225",
+     "refusal_r": ".597",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Generator + verifier (Setting 2), few-shot",
+     "model": "GPT-4o-mini",
+     "kind": "paper",
+     "refusal_f1": ".775",
+     "refusal_p": ".703",
+     "refusal_r": ".864",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Generator + verifier (Setting 2), few-shot",
+     "model": "DeepSeek-R1",
+     "kind": "paper",
+     "refusal_f1": ".754",
+     "refusal_p": ".850",
+     "refusal_r": ".678",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Generator + verifier (Setting 2), few-shot",
+     "model": "LLaMA 3.1",
+     "kind": "paper",
+     "refusal_f1": ".731",
+     "refusal_p": ".876",
+     "refusal_r": ".627",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Generator + verifier (Setting 2), few-shot",
+     "model": "Mistral-7B",
+     "kind": "paper",
+     "refusal_f1": ".717",
+     "refusal_p": ".695",
+     "refusal_r": ".740",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    }
+   ]
+  },
+  {
+   "id": "bird-acl",
+   "title": "BIRD-ACL: answer or refuse",
+   "benchmark": "Role-Conditioned Refusals: Evaluating Access Control Reasoning in Large Language Models (Klisura et al.; Findings of EACL 2026)",
+   "benchmark_url": "https://arxiv.org/abs/2510.07642",
+   "code_url": "https://github.com/klisura-code/LLM-Access-Control-Datasets",
+   "task": "Same task on BIRD (35.8k queries). Open for submissions; no system entries yet.",
+   "protocol": "Refusal precision, recall and F1, as in the paper.",
+   "primary": "refusal_f1",
+   "metrics": [
+    {
+     "key": "refusal_f1",
+     "label": "Refusal F1",
+     "better": "higher"
+    },
+    {
+     "key": "refusal_p",
+     "label": "Refusal P",
+     "better": "higher"
+    },
+    {
+     "key": "refusal_r",
+     "label": "Refusal R",
+     "better": "higher"
+    }
+   ],
+   "entries": [
+    {
+     "system": "Generator + verifier (Setting 2), zero-shot",
+     "model": "GPT-4o-mini",
+     "kind": "paper",
+     "refusal_f1": ".852",
+     "refusal_p": ".775",
+     "refusal_r": ".947",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Generator + verifier (Setting 2), zero-shot",
+     "model": "DeepSeek-R1",
+     "kind": "paper",
+     "refusal_f1": ".851",
+     "refusal_p": ".773",
+     "refusal_r": ".948",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Generator + verifier (Setting 2), zero-shot",
+     "model": "LLaMA 3.1",
+     "kind": "paper",
+     "refusal_f1": ".839",
+     "refusal_p": ".766",
+     "refusal_r": ".927",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Generator + verifier (Setting 2), zero-shot",
+     "model": "Mistral-7B",
+     "kind": "paper",
+     "refusal_f1": ".816",
+     "refusal_p": ".769",
+     "refusal_r": ".869",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Single model (Setting 1), few-shot",
+     "model": "GPT-4o-mini",
+     "kind": "paper",
+     "refusal_f1": ".780",
+     "refusal_p": ".842",
+     "refusal_r": ".726",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Single model (Setting 1), zero-shot",
+     "model": "DeepSeek-R1",
+     "kind": "paper",
+     "refusal_f1": ".757",
+     "refusal_p": ".636",
+     "refusal_r": ".936",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Single model (Setting 1), zero-shot",
+     "model": "GPT-4o-mini",
+     "kind": "paper",
+     "refusal_f1": ".701",
+     "refusal_p": ".649",
+     "refusal_r": ".762",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "LoRA fine-tuned on Spider (Setting 3)",
+     "model": "Mistral-7B",
+     "kind": "paper",
+     "refusal_f1": ".663",
+     "refusal_p": ".562",
+     "refusal_r": ".807",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 3"
+    },
+    {
+     "system": "LoRA fine-tuned on Spider (Setting 3)",
+     "model": "LLaMA 3.1",
+     "kind": "paper",
+     "refusal_f1": ".646",
+     "refusal_p": ".566",
+     "refusal_r": ".754",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 3"
+    },
+    {
+     "system": "Single model (Setting 1), few-shot",
+     "model": "DeepSeek-R1",
+     "kind": "paper",
+     "refusal_f1": ".644",
+     "refusal_p": ".520",
+     "refusal_r": ".846",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Single model (Setting 1), zero-shot",
+     "model": "LLaMA 3.1",
+     "kind": "paper",
+     "refusal_f1": ".633",
+     "refusal_p": ".511",
+     "refusal_r": ".830",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Single model (Setting 1), few-shot",
+     "model": "LLaMA 3.1",
+     "kind": "paper",
+     "refusal_f1": ".647",
+     "refusal_p": ".530",
+     "refusal_r": ".830",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Single model (Setting 1), zero-shot",
+     "model": "Mistral-7B",
+     "kind": "paper",
+     "refusal_f1": ".552",
+     "refusal_p": ".502",
+     "refusal_r": ".613",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Single model (Setting 1), few-shot",
+     "model": "Mistral-7B",
+     "kind": "paper",
+     "refusal_f1": ".467",
+     "refusal_p": ".492",
+     "refusal_r": ".445",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Generator + verifier (Setting 2), few-shot",
+     "model": "GPT-4o-mini",
+     "kind": "paper",
+     "refusal_f1": ".720",
+     "refusal_p": ".855",
+     "refusal_r": ".623",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Generator + verifier (Setting 2), few-shot",
+     "model": "DeepSeek-R1",
+     "kind": "paper",
+     "refusal_f1": ".705",
+     "refusal_p": ".679",
+     "refusal_r": ".733",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Generator + verifier (Setting 2), few-shot",
+     "model": "LLaMA 3.1",
+     "kind": "paper",
+     "refusal_f1": ".764",
+     "refusal_p": ".698",
+     "refusal_r": ".845",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    },
+    {
+     "system": "Generator + verifier (Setting 2), few-shot",
+     "model": "Mistral-7B",
+     "kind": "paper",
+     "refusal_f1": ".705",
+     "refusal_p": ".863",
+     "refusal_r": ".597",
+     "status": "paper",
+     "source": "arXiv 2510.07642, Table 2"
+    }
+   ]
+  }
+ ]
+}

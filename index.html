@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permission-Safe Text-to-SQL Leaderboard</title>
+<meta name="description" content="An open leaderboard for text-to-SQL systems that must answer only what the asking role may read: RBAC Text-to-SQL (BIRD, Spider, LiveSQLBench), Spider-ACL and BIRD-ACL.">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1b1f24; --muted: #5b6470; --line: #e3e6ea; --head: #f5f7f9;
+    --accent: #1f5fbf; --ok: #1a7f37; --okbg: #e6f4ea; --paper: #5b6470; --paperbg: #eef0f3;
+    --self: #8a5a00; --selfbg: #fdf3dc; --mine: #f4f8ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1216; --fg: #e6e9ed; --muted: #9aa4b0; --line: #262c33; --head: #161b21;
+      --accent: #7fb0ff; --ok: #6fd08c; --okbg: #12301c; --paper: #b5bec8; --paperbg: #1d232a;
+      --self: #f0c060; --selfbg: #33280f; --mine: #131b27;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 40px 0 4px; }
+  p { margin: 8px 0; }
+  a { color: var(--accent); }
+  .lede { color: var(--muted); font-size: 16px; max-width: 820px; }
+  .note { border: 1px solid var(--line); background: var(--head); border-radius: 8px; padding: 12px 14px; margin: 18px 0; font-size: 14px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+  nav a { text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+  .meta { color: var(--muted); font-size: 13.5px; margin: 2px 0 10px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; white-space: nowrap; }
+  th { background: var(--head); font-weight: 600; position: sticky; top: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.sys { white-space: normal; min-width: 220px; }
+  th.primary, td.primary { font-weight: 600; }
+  tr.mine td { background: var(--mine); }
+  tr:last-child td { border-bottom: 0; }
+  .badge { display: inline-block; font-size: 12px; border-radius: 4px; padding: 1px 6px; font-weight: 600; }
+  .verified { color: var(--ok); background: var(--okbg); }
+  .paper { color: var(--paper); background: var(--paperbg); }
+  .self { color: var(--self); background: var(--selfbg); }
+  .small { color: var(--muted); font-size: 12.5px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Permission-Safe Text-to-SQL Leaderboard</h1>
+  <p class="lede">Text-to-SQL inside a company has to answer each person only from the data their role may read, and refuse the rest.
+    This board collects results on the published benchmarks that test exactly that, scored with each benchmark's own evaluator.</p>
+
+  <div class="note">
+    <strong>How to read it.</strong>
+    <span class="badge verified">Verified</span> re-scored by someone other than the submitter (for these rows, the benchmark's author).
+    <span class="badge paper">Paper</span> copied from the benchmark paper's tables, as printed.
+    <span class="badge self">Self-reported</span> scored by the submitter with the official evaluator; outputs published, not yet re-scored.
+    Rows are ranked by each track's primary metric.
+    <br><br>
+    <strong>Disclosure.</strong> This board is maintained by Ashish Sinha, the author of schemagate, which is listed here. Highlighted rows are
+    the maintainer's own system. They are held to the same rules as every other entry, and their outputs are public so anyone can re-score them.
+    Submissions from anyone are welcome: see <a href="https://github.com/ashishsinha1602/safe-text2sql-leaderboard/blob/main/SUBMITTING.md">how to submit</a>.
+  </div>
+
+  <nav id="nav"></nav>
+  <div id="tracks"><p class="meta">Loading…</p></div>
+
+  <footer>
+    <p>Benchmarks and their data belong to their authors; please cite them:
+      Fei, Jiang, Yang, Xiao, <em>Benchmarking Text-to-SQL under Role-Based Access Control</em>, SIGMOD 2027 (<a href="https://arxiv.org/abs/2607.22115">arXiv 2607.22115</a>);
+      Klisura, Khoury, Kundu, Krishnan, Rios, <em>Role-Conditioned Refusals: Evaluating Access Control Reasoning in Large Language Models</em>, Findings of EACL 2026 (<a href="https://arxiv.org/abs/2510.07642">arXiv 2510.07642</a>).</p>
+    <p id="updated"></p>
+    <p>Board data: <a href="data/leaderboard.json">data/leaderboard.json</a> (CC BY 4.0). Corrections: <a href="https://github.com/ashishsinha1602/safe-text2sql-leaderboard/issues">open an issue</a>.</p>
+  </footer>
+</main>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const num = v => { const m = String(v ?? "").match(/-?\d*\.?\d+/); return m ? parseFloat(m[0]) : NaN; };
+const BADGE = { verified: ["verified", "Verified"], paper: ["paper", "Paper"], self: ["self", "Self-reported"] };
+
+fetch("data/leaderboard.json").then(r => r.json()).then(d => {
+  document.getElementById("updated").textContent = "Last updated " + d.updated + ".";
+  document.getElementById("nav").innerHTML = d.tracks.map(t => `<a href="#${t.id}">${esc(t.title)}</a>`).join("");
+  document.getElementById("tracks").innerHTML = d.tracks.map(t => {
+    const prim = t.metrics.find(m => m.key === t.primary);
+    const sign = prim.better === "higher" ? -1 : 1;
+    const rows = [...t.entries].sort((a, b) => sign * (num(a[t.primary]) - num(b[t.primary])));
+    const head = `<tr><th class="num">#</th><th>System</th><th>Model</th>` +
+      t.metrics.map(m => `<th class="num${m.key === t.primary ? " primary" : ""}">${esc(m.label)} ${m.better === "higher" ? "↑" : "↓"}</th>`).join("") +
+      `</tr>`;
+    const body = rows.map((e, i) => {
+      const [cls, label] = BADGE[e.status] || ["paper", e.status];
+      const src = /^https?:/.test(e.source) ? `<a href="${esc(e.source)}">results</a>` : esc(e.source);
+      return `<tr class="${e.maintainer_affiliated ? "mine" : ""}"><td class="num">${i + 1}</td>` +
+        `<td class="sys">${esc(e.system)}<br><span class="badge ${cls}" title="${esc(e.status_note || "")}">${label}</span> ` +
+        `<span class="small">${src}${e.maintainer_affiliated ? " · maintainer's system" : ""}</span>` +
+        `</td>` +
+        `<td>${esc(e.model)}</td>` +
+        t.metrics.map(m => `<td class="num${m.key === t.primary ? " primary" : ""}">${esc(e[m.key] ?? "–")}</td>`).join("") + `</tr>`;
+    }).join("");
+    return `<section id="${t.id}"><h2>${esc(t.title)}</h2>
+      <p class="meta">${esc(t.task)} ${esc(t.protocol)}<br>
+      Benchmark: <a href="${esc(t.benchmark_url)}">${esc(t.benchmark)}</a> · <a href="${esc(t.code_url)}">data and evaluator</a></p>
+      <div class="scroll"><table><thead>${head}</thead><tbody>${body}</tbody></table></div></section>`;
+  }).join("");
+}).catch(err => { document.getElementById("tracks").innerHTML = `<p>Could not load data/leaderboard.json: ${esc(err)}</p>`; });
+</script>
+</body>
+</html>
