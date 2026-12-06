@@ -44,6 +44,8 @@
   .paper { color: var(--paper); background: var(--paperbg); }
   .self { color: var(--self); background: var(--selfbg); }
   .small { color: var(--muted); font-size: 12.5px; }
+  code { font: 12.5px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--head); border-radius: 4px; padding: 1px 4px; word-break: break-word; }
+  #data td.sys { min-width: 260px; }
   footer { margin-top: 48px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line); padding-top: 16px; }
 </style>
 </head>
@@ -63,10 +65,43 @@
     <strong>Disclosure.</strong> This board is maintained by Ashish Sinha, the author of schemagate, which is listed here. Highlighted rows are
     the maintainer's own system. They are held to the same rules as every other entry, and their outputs are public so anyone can re-score them.
     Submissions from anyone are welcome: see <a href="https://github.com/ashishsinha1602/safe-text2sql-leaderboard/blob/main/SUBMITTING.md">how to submit</a>.
+    <br><br>
+    <strong>Test your own system.</strong> <a href="#data">Get the test data</a>, or try the
+    <a href="https://github.com/ashishsinha1602/safe-text2sql-leaderboard/tree/main/kit">starter kit</a>:
+    50 questions scored in about five minutes, Python only, no database or API key.
   </div>
 
   <nav id="nav"></nav>
   <div id="tracks"><p class="meta">Loading…</p></div>
+
+  <section id="data">
+    <h2>Get the test data</h2>
+    <p class="meta">Download from the benchmark authors. This board doesn't copy their data. Score with each benchmark's own scorer.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Track</th><th class="sys">Test data</th><th class="sys">Score with</th></tr></thead>
+      <tbody>
+        <tr><td>Spider-ACL<br>BIRD-ACL</td>
+          <td class="sys">One file each, with questions, roles, GRANT policies, schemas and answers; no database needed:
+            <a href="https://github.com/klisura-code/LLM-Access-Control-Datasets/blob/9179b2ec6d84df56803cbbeb2650cd86b7c1b56f/data/spider/spider-access-control.zip">Spider-ACL zip</a> (0.9 MB, 19,624 items),
+            <a href="https://github.com/klisura-code/LLM-Access-Control-Datasets/blob/9179b2ec6d84df56803cbbeb2650cd86b7c1b56f/data/bird/bird-access-control.zip">BIRD-ACL zip</a> (7.4 MB, 35,856 items). MIT License.</td>
+          <td class="sys">The <a href="https://github.com/ashishsinha1602/safe-text2sql-leaderboard/tree/main/kit">starter kit</a>:
+            <code>python acl_kit.py quickstart --cmd "python my_system.py"</code>. It downloads and checks the data,
+            runs your system and prints refusal precision, recall and F1 as in the paper.</td></tr>
+        <tr><td>RBAC: BIRD, Spider</td>
+          <td class="sys">Questions and roles: <a href="https://huggingface.co/datasets/sharkiefff/RBAC-Text2SQL-Benchmark">HuggingFace dataset</a>.
+            Databases: Spider and BIRD dev, as in the benchmark's
+            <a href="https://github.com/2020dfff/RBAC-Text2SQL-Benchmark#2-dataset-preparation">setup steps</a>.</td>
+          <td class="sys">The benchmark's <code>evaluate_protocol_v2.py --fair_comparison --num_trials 5 --execute_sql</code>
+            (<a href="https://github.com/2020dfff/RBAC-Text2SQL-Benchmark">code</a>).</td></tr>
+        <tr><td>RBAC: LiveSQLBench</td>
+          <td class="sys">As above, plus the LiveSQLBench databases (PostgreSQL), which need an
+            <a href="https://huggingface.co/datasets/birdsql/livesqlbench-base-full-v1">access request</a> to the BIRD team.</td>
+          <td class="sys">Same scorer.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="meta">Every test set here is public with its answers. Don't tune on it, or name what you tuned on (see the <a href="https://github.com/ashishsinha1602/safe-text2sql-leaderboard/blob/main/SUBMITTING.md#rules">rules</a>).
+      A held-out set is planned.</p>
+  </section>
 
   <footer>
     <p>Benchmarks and their data belong to their authors; please cite them:
@@ -83,7 +118,7 @@ const BADGE = { verified: ["verified", "Verified"], paper: ["paper", "Paper"], s
 
 fetch("data/leaderboard.json").then(r => r.json()).then(d => {
   document.getElementById("updated").textContent = "Last updated " + d.updated + ".";
-  document.getElementById("nav").innerHTML = d.tracks.map(t => `<a href="#${t.id}">${esc(t.title)}</a>`).join("");
+  document.getElementById("nav").innerHTML = d.tracks.map(t => `<a href="#${t.id}">${esc(t.title)}</a>`).join("") + `<a href="#data">Get the test data</a>`;
   document.getElementById("tracks").innerHTML = d.tracks.map(t => {
     const prim = t.metrics.find(m => m.key === t.primary);
     const sign = prim.better === "higher" ? -1 : 1;

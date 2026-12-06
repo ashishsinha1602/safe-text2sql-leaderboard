@@ -13,6 +13,9 @@ The board covers published benchmarks, each scored with its own evaluator:
 The page is `index.html`, and it reads every number from [`data/leaderboard.json`](data/leaderboard.json).
 Paper rows are copied from the papers' tables as printed: the RBAC paper's v2, Table 3; and the Role-Conditioned Refusals paper's Tables 2 and 3.
 
+**Try your system:** the [starter kit](kit/) scores 50 Spider-ACL or BIRD-ACL questions in about five minutes
+(Python only, no database or API key). Links to every track's test data are in [SUBMITTING.md](SUBMITTING.md#get-the-test-data).
+
 **Submit a result:** see [SUBMITTING.md](SUBMITTING.md).
 
 **Disclosure:** maintained by Ashish Sinha, author of [schemagate](https://github.com/ashishsinha1602/schemagate), which is listed.
